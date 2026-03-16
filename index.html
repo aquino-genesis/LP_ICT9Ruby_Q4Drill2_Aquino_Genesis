@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Q4 Drill 2</title>
+
+        <style>
+            body {
+                font-family: 'Courier New', Courier, monospace;
+                background-color: #272727;
+                color: white;
+                padding: 20px;
+            }
+
+            h1 {
+                color: #f09000;
+            }
+
+            .container {
+                background-color: #303030;
+                padding: 15px;
+                margin-bottom: 20px;
+                margin-right: 20%;
+                margin-left: 20%;
+                border-radius: 8px;
+                box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+            }
+
+            input {
+                font-family: 'Courier New', Courier, monospace;
+                border-radius: 8px;
+                margin-top: 5px;
+                width: 98%;
+            }
+
+            button {
+                font-family: 'Courier New', Courier, monospace;
+                padding: 10px 15px;
+                background: #f09000;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            p {
+                margin: 5px 0;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <h1> Heat Index Checker </h1>
+
+            <label for="temp"> Degrees in °C </label><br>
+            <input type="number" id="temp"><br><br>
+
+            <label for="humidity"> Humidity in % </label><br>
+            <input type="number" id="humidity"><br><br>
+
+            <button onclick="heatCheck();"> Default Check </button> <button onclick="heatCheck(true);"> Rounded Check </button><br><br>
+
+            <div id="output"></div>
+        </div>
+
+        <script>
+            const output = document.getElementById("output");
+
+            function heatCheck(round) {
+                let temp = document.getElementById("temp").value;
+                let humidity = document.getElementById("humidity").value;
+
+                if (temp == "" || humidity == "") {output.innerHTML = "Error"; return;}
+
+                temp = Number(temp);
+                humidity = Number(humidity);
+
+                let heatIndex = (temp * 9/5 + 32); // conversion to Fahrenheit
+
+                // Rothfusz formula for heat index in Fahrenheit
+                heatIndex = (-42.379 + 2.04901523 * heatIndex + 10.14333127 * humidity 
+                    - .22475541 *heatIndex * humidity - .00683783 * heatIndex * heatIndex 
+                    - .05481717 * humidity * humidity + .00122874 * heatIndex * heatIndex 
+                    * humidity + .00085282 * heatIndex * humidity * humidity - .00000199 
+                    * heatIndex * heatIndex * humidity * humidity
+                );
+                 
+                // Heat Index formula for Fahrenheit to Celsius
+                heatIndex = (heatIndex - 32) * 5/9;
+                let status = "";
+                
+                if (heatIndex <= 0){
+                    status = "Absolute Zero / Danger";
+                } else if (heatIndex < 11) {
+                    status = "Cold / Caution";
+                } else if (heatIndex < 28) {
+                    status = "Comfortable / Cool";
+                } else if (heatIndex < 33) {
+                    status = "Warm";
+                } else if (heatIndex < 38) {
+                    status = "Hot";
+                } else if (heatIndex < 42) {
+                    status = "Very Hot / Caution";
+                } else {
+                    status = "Extreme Heat / Danger";
+                }
+
+                if (round) {
+                    heatIndex = Math.round(heatIndex);
+                }
+
+                output.innerHTML = "<b>Heat Index:</b> " + heatIndex + "°C<br><b>Status:</b> " + status;
+            }
+        </script>
+    </body>
+</html> 
